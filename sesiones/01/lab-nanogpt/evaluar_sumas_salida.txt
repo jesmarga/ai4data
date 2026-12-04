@@ -1,0 +1,16 @@
+number of parameters: 0.79M
+vistos    exactitud  95.6%  responde con un número 100.0%  n=500
+            28+72=90  (es 100)
+            39+51=80  (es 90)
+            13+67=70  (es 80)
+            25+45=60  (es 70)
+ocultos   exactitud  93.2%  responde con un número 100.0%  n=500
+            21+39=50  (es 60)
+            0+41=42  (es 41)
+            7+3=11  (es 10)
+            0+13=23  (es 13)
+3 cifras  exactitud   0.0%  responde con un número 100.0%  n=500
+            359+481=109  (es 840)
+            166+502=66  (es 668)
+            499+990=134  (es 1489)
+            703+178=99  (es 881)

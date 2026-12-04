@@ -29,6 +29,17 @@ Producir el análisis se volvió barato. Saber si es verdad, no. En este program
 
 Todos los comandos del curso se corren desde la carpeta `ai4data` con `uv run`, en una sola línea: funcionan igual en Windows (PowerShell o cmd), macOS y Linux.
 
+## Entregables de la sesión 1
+
+### Evaluación del modelo entrenado para sumas de 2 cifras
+- [Ver resultado de evaluación](sesiones/01/lab-nanogpt/evaluar_sumas_salida.txt)
+
+### Marcador v0 del set dorado
+- [Ver marcador v0](sesiones/01/lab-marcador/marcador_v0.json)
+
+>[!NOTE] ¿qué pregunta falló más y por qué?
+> La pregunta que más falló fue P04 (¿qué comercio vendió el mayor monto total?), junto con otras seis que quedaron sin respuesta en sus 3 corridas. Fallaron porque se delegaba el trabajo de análisis al modelo: para contestar P04 tenía que recorrer las 500 filas, agruparlas por comercio y sumarlas, y escribir ese análisis desbordaba el tope máximo configurado para los tokens de salida (4,000). En total, 23 de 30 respuestas quedaron vacías, casi todas cortadas en exactamente 4,000 tokens, mientras que P03, que solo requería sumar las 80 filas de marzo, terminó entre 2,261 y 2,883 tokens y acertó las 3 veces. Lo recomendable no es pedirle al modelo que sume, sino que escriba cómo sumar (por ejemplo, una consulta SQL) y que las herramientas a su alrededor se encarguen de ese trabajo.
+
 ## Módulos
 
 | | Módulo | Sesiones |
