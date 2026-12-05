@@ -1,4 +1,4 @@
-# Resultado de X en modelo local
+# Resultado de score prompt v0 sin diccionario de datos
 
 - Modelo: claude-haiku-5.5
 
@@ -8,7 +8,7 @@
 uv run sesiones/03/lab-prompts/score_prompt.py --prompt v0 --trace
 ```
 **Resultado:**
-
+- Trace
 ```bash
 prompt v0.md (v0, salida sql, sha 642c8729) · modelo anthropic/claude-haiku-5.5 · 12 preguntas × 2 corridas
   S01  ✓  24                                                            (0.8 s)
@@ -59,7 +59,10 @@ prompt v0.md (v0, salida sql, sha 642c8729) · modelo anthropic/claude-haiku-5.5
       SELECT ROUND(100.0 * COUNT(DISTINCT CASE WHEN c.region = 'Norte' THEN c.cliente END) / COUNT(DISTINCT c.cliente), 1) AS porcentaje_norte FROM clientes c WHERE c.cliente IN (SELECT t.cliente FROM transacciones t)
   S12* ✗  19.7                                                          (2.0 s)  ← escogió: ninguna
       SELECT ROUND(100.0 * COUNT(DISTINCT c.cliente) FILTER (WHERE c.region = 'Norte') / COUNT(DISTINCT c.cliente), 1) AS porcentaje_norte FROM clientes c WHERE c.cliente IN (SELECT t.cliente FROM transacciones t)
+```
+- Marcador
 
+```bash
 MARCADOR · v0.md · anthropic/claude-haiku-5.5
   exactitud              54%   (claras 81%)
   preguntó si era ambigua 0%
@@ -72,3 +75,6 @@ MARCADOR · v0.md · anthropic/claude-haiku-5.5
 Guardado en sesiones/03/lab-prompts/results/anthropic-claude-haiku-5.5__v0.json
 ```
 ---
+
+> [!NOTE]
+> Al no tener el contexto completo de algunos conceptos, el modelo infiere cierta información que no es correcta, y por eso algunas respuestas son incorrectas. Por ejemplo, en la primera iteración de la preguta 02 desconoce si los montos del data set ya incluyen el IVA, asume que no y lo calcula, en el query. En la pregunta S09, el modelo infiere que "sin IVA" significa "con IVA", y en la pregunta S10, el modelo infiere que "compró en abril–junio" significa "compró en los últimos 90 días".
